@@ -2,7 +2,7 @@
 
 **ShiftGrid** is a 10-level wrap-around grid-shifting puzzle game built with HTML5, CSS3, and JavaScript. Players shift rows and columns of bioluminescent jellyfish to match a target **Home Formation** before running out of shifts, helping baby jellyfish escape a pursuing shark toward the Coral Home Sanctuary.
 
-🔗 **[Play Live Demo](#)**
+[Play Live Demo](https://belinaysub.github.io/ShiftGrid/)
 
 ## Key Features
 * **Wrap-Around Grid Shifting:** Drag jellyfish or use directional arrows to shift rows and columns with edge wrap-around.
