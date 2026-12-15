@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShiftGrid - Deep Sea Edition</title>
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+  <!-- Sağ Üst Sabit Ses Kontrol Butonu -->
+  <button id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sound"
+    style="position: fixed; top: 18px; right: 20px; z-index: 300; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(102, 247, 255, 0.45); background: rgba(6, 36, 56, 0.85); color: #66f7ff; font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+    🔊
+  </button>
+
+  <!-- Derin Denizaltı Atmosfer Katmanı -->
+  <div class="ocean-bg">
+    <div class="sun-rays"></div>
+    <div class="water-shimmer"></div>
+
+    <svg class="deep-creatures" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="manta-glide">
+        <path d="M 120 240 C 160 215, 210 220, 245 245 C 215 255, 195 275, 185 310 L 178 262 C 155 262, 135 252, 120 240 Z"
+              fill="#0a4a6e" opacity="0.32" />
+      </g>
+      <g class="fish-school">
+        <path d="M 1180 310 Q 1195 302 1210 310 Q 1195 318 1180 310 M 1210 310 L 1218 304 L 1218 316 Z" fill="#0d5c85" opacity="0.35" />
+        <path d="M 1225 295 Q 1238 288 1250 295 Q 1238 302 1225 295 M 1250 295 L 1257 290 L 1257 300 Z" fill="#0d5c85" opacity="0.3" />
+        <path d="M 1215 330 Q 1228 323 1240 330 Q 1228 337 1215 330 M 1240 330 L 1247 325 L 1247 335 Z" fill="#0d5c85" opacity="0.28" />
+        <path d="M 1255 315 Q 1266 309 1276 315 Q 1266 321 1255 315 M 1276 315 L 1282 311 L 1282 319 Z" fill="#0d5c85" opacity="0.25" />
+      </g>
+    </svg>
+
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+    <div class="bubble b6"></div>
+    <div class="plankton p1"></div>
+    <div class="plankton p2"></div>
+    <div class="plankton p3"></div>
+    <div class="plankton p4"></div>
+    <div class="plankton p5"></div>
+
+    <svg class="seabed-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M 0 220 L 0 135 Q 240 85 520 140 T 1040 125 T 1440 145 L 1440 220 Z" fill="#021424" opacity="0.85" />
+      <g class="kelp-sway-1">
+        <path d="M 85 220 Q 65 165 90 115 T 80 35" fill="none" stroke="#05384d" stroke-width="9" stroke-linecap="round" />
+        <path d="M 115 220 Q 135 170 110 125 T 122 55" fill="none" stroke="#06465e" stroke-width="7" stroke-linecap="round" />
+        <path d="M 142 220 Q 128 180 148 145 T 140 85" fill="none" stroke="#042c3d" stroke-width="6" stroke-linecap="round" />
+      </g>
+      <g class="kelp-sway-2">
+        <path d="M 1310 220 Q 1330 160 1305 110 T 1318 30" fill="none" stroke="#05384d" stroke-width="9" stroke-linecap="round" />
+        <path d="M 1345 220 Q 1325 175 1350 130 T 1338 65" fill="none" stroke="#06465e" stroke-width="7" stroke-linecap="round" />
+        <path d="M 1278 220 Q 1292 185 1272 150 T 1282 95" fill="none" stroke="#042c3d" stroke-width="6" stroke-linecap="round" />
+      </g>
+      <path d="M 0 220 L 0 165 Q 360 195 720 160 T 1440 175 L 1440 220 Z" fill="#010a12" />
+      <g opacity="0.65">
+        <path d="M 210 182 L 200 158 M 210 182 L 212 152 M 210 182 L 224 162" stroke="#00b4d8" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="200" cy="158" r="2.5" fill="#90f7ff" />
+        <circle cx="212" cy="152" r="2.5" fill="#90f7ff" />
+        <circle cx="224" cy="162" r="2.5" fill="#90f7ff" />
+        <path d="M 1190 178 L 1180 155 M 1190 178 L 1192 148 M 1190 178 L 1204 158" stroke="#2ec4b6" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="1180" cy="155" r="2.5" fill="#a8ff9e" />
+        <circle cx="1192" cy="148" r="2.5" fill="#a8ff9e" />
+        <circle cx="1204" cy="158" r="2.5" fill="#a8ff9e" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- 1. EKRAN: SİNEMATİK & İNTERAKTİF AÇILIŞ SAHNESİ -->
+  <main class="screen cinematic-intro" id="intro-screen">
+    <div class="hero-logo-wrapper">
+      <h1 class="animated-logo" aria-label="SHIFTGRID">
+        <span style="--i:0">S</span><span style="--i:1">H</span><span style="--i:2">I</span><span style="--i:3">F</span><span style="--i:4">T</span><span style="--i:5" class="accent-g">G</span><span style="--i:6">R</span><span style="--i:7">I</span><span style="--i:8">D</span>
+      </h1>
+      <div class="logo-subtitle-pill">
+        <span class="sparkle">✦</span> DEEP SEA EDITION <span class="sparkle">✦</span>
+      </div>
+    </div>
+
+    <div class="cinematic-chase-stage">
+      <div class="chase-loop-runner">
+        <svg class="cinematic-shark" viewBox="0 0 140 85">
+          <path d="M 22 44 C 42 18, 92 18, 128 44 C 96 64, 48 64, 22 44 Z" fill="#3a6ea5" stroke="#90e0ef" stroke-width="3"/>
+          <path d="M 62 24 L 52 4 L 82 23 Z" fill="#2c5682" stroke="#90e0ef" stroke-width="2.5"/>
+          <path d="M 24 44 L 4 24 L 12 44 L 4 64 Z" fill="#2c5682" stroke="#90e0ef" stroke-width="2.5"/>
+          <path d="M 76 51 C 94 54, 110 50, 122 44 C 108 41, 92 41, 76 51 Z" fill="#ffffff"/>
+          <path d="M 86 47 L 90 52 L 94 47 L 98 52 L 102 47 L 106 51" fill="none" stroke="#061424" stroke-width="2"/>
+          <circle cx="104" cy="34" r="4.5" fill="#ffffff"/>
+          <circle cx="105.5" cy="34" r="2.5" fill="#061424"/>
+        </svg>
+
+        <div class="cinematic-jellies-group">
+          <svg class="cinematic-jelly cj-pink" viewBox="0 0 100 100">
+            <g stroke="#ff9ebb" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M 30 58 Q 22 72 30 86" /><path d="M 45 60 Q 50 74 44 90" /><path d="M 62 60 Q 56 74 62 90" /><path d="M 72 58 Q 78 72 72 86" />
+            </g>
+            <path d="M 16 54 C 16 20, 84 20, 84 54 C 84 62, 72 64, 65 59 C 58 64, 42 64, 35 59 C 28 64, 16 62, 16 54 Z" fill="#ff2a6d" stroke="#ff9ebb" stroke-width="2.5"/>
+            <circle cx="44" cy="46" r="4" fill="#061424"/><circle cx="64" cy="46" r="4" fill="#061424"/>
+            <circle cx="42.5" cy="44.5" r="1.5" fill="#ffffff"/><circle cx="62.5" cy="44.5" r="1.5" fill="#ffffff"/>
+          </svg>
+
+          <svg class="cinematic-jelly cj-cyan" viewBox="0 0 100 100">
+            <g stroke="#90f7ff" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M 30 58 Q 22 72 30 86" /><path d="M 45 60 Q 50 74 44 90" /><path d="M 62 60 Q 56 74 62 90" /><path d="M 72 58 Q 78 72 72 86" />
+            </g>
+            <path d="M 16 54 C 16 20, 84 20, 84 54 C 84 62, 72 64, 65 59 C 58 64, 42 64, 35 59 C 28 64, 16 62, 16 54 Z" fill="#00b4d8" stroke="#90f7ff" stroke-width="2.5"/>
+            <circle cx="44" cy="46" r="4" fill="#061424"/><circle cx="64" cy="46" r="4" fill="#061424"/>
+            <circle cx="42.5" cy="44.5" r="1.5" fill="#ffffff"/><circle cx="62.5" cy="44.5" r="1.5" fill="#ffffff"/>
+          </svg>
+
+          <svg class="cinematic-jelly cj-gold" viewBox="0 0 100 100">
+            <g stroke="#fff394" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M 30 58 Q 22 72 30 86" /><path d="M 45 60 Q 50 74 44 90" /><path d="M 62 60 Q 56 74 62 90" /><path d="M 72 58 Q 78 72 72 86" />
+            </g>
+            <path d="M 16 54 C 16 20, 84 20, 84 54 C 84 62, 72 64, 65 59 C 58 64, 42 64, 35 59 C 28 64, 16 62, 16 54 Z" fill="#ffbe0b" stroke="#fff394" stroke-width="2.5"/>
+            <circle cx="44" cy="46" r="4" fill="#061424"/><circle cx="64" cy="46" r="4" fill="#061424"/>
+            <circle cx="42.5" cy="44.5" r="1.5" fill="#ffffff"/><circle cx="62.5" cy="44.5" r="1.5" fill="#ffffff"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-dialogue-area">
+      <div class="story-step-dots">
+        <span class="step-dot active" id="dot-0"></span>
+        <span class="step-dot" id="dot-1"></span>
+        <span class="step-dot" id="dot-2"></span>
+      </div>
+      <p class="story-caption" id="story-caption">
+        A sudden deep-sea current scattered the baby jellies... Guide them safely back home!
+      </p>
+      <button class="btn btn-primary story-next-btn" id="story-next-btn" onclick="advanceStoryStep()">
+        Continue →
+      </button>
+    </div>
+  </main>
+
+  <!-- 2. EKRAN: YATAY HARİTA (MAP) -->
+  <main class="screen" id="map-screen" style="display: none;">
+    <div class="map-header">
+      <button class="map-back-btn" onclick="backToIntro()">← Story</button>
+      <div class="map-progress">Pearls: <span id="total-pearls">0</span> 🫧 • Rescued: <span id="rescued-count">0</span> / 10</div>
+      <div style="width: 78px;"></div>
+    </div>
+
+    <div class="h-map-viewport" id="h-map-viewport">
+      <div class="h-saga-track" id="h-saga-track"></div>
+    </div>
+
+    <div class="map-footer">
+      <button class="btn play-active-btn" id="play-current-btn" onclick="playUnlockedLevel()">
+        Play Level 1
+      </button>
+    </div>
+  </main>
+
+  <!-- 3. EKRAN: OYUN TAHTASI EKRANI -->
+  <main class="screen" id="game-screen" style="display: none;">
+    <div class="game-top-bar">
+      <button class="map-back-btn" onclick="openMap()">← Map</button>
+      <div class="game-header-center">
+        <h1>SHIFTGRID</h1>
+        <div class="level-chapter" id="level-chapter">Zone 1 • Sunlit Shallows</div>
+      </div>
+      <div class="pearl-pill">🫧 <span id="game-pearls">0</span></div>
+    </div>
+
+    <div class="hud">
+      <div>Level: <span id="level-num">1</span></div>
+      <div>Shifts Left: <span id="moves-left">0</span></div>
+    </div>
+
+    <div class="boards-container">
+      <div class="board-wrapper">
+        <div class="board-title">Drifted Reef</div>
+        <div class="play-area" id="play-area"></div>
+      </div>
+
+      <div class="board-wrapper">
+        <div class="board-title">Home Formation</div>
+        <div class="target-grid" id="target-grid"></div>
+      </div>
+    </div>
+
+    <div class="level-hint" id="level-hint"></div>
+
+    <div class="controls">
+      <button class="btn" id="undo-btn" onclick="undoMove()">↶ Undo</button>
+      <button class="btn" onclick="resetLevel()">↻ Reset</button>
+    </div>
+  </main>
+
+  <!-- BÖLÜM TAMAMLANDI KUTLAMA EKRANI -->
+  <div class="result-overlay" id="win-modal" style="display: none;">
+    <div class="result-card win-card">
+      <div class="banner-title win-title">LEVEL<br>COMPLETE</div>
+      <div class="reward-showcase">
+        <div class="reward-jelly">🪼✨</div>
+        <div class="reward-amount">+<span id="earned-pearls">50</span> 🫧 Pearls</div>
+        <div class="reward-sub" id="win-subtext">The baby jellyfish swam further ahead on the path!</div>
+      </div>
+      <button class="btn continue-blue-btn" onclick="completeAndReturnToMap()">
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- YAKALANDIN / KÖPEKBALIĞI JELLY'Yİ YEDİ EKRANI + İNCİ İLE EK KAYDIRMA HAKKI -->
+  <div class="result-overlay" id="lose-modal" style="display: none;">
+    <div class="result-card lose-card">
+      <div class="banner-title lose-title">CHOMP!<br>CAUGHT!</div>
+
+      <div class="reward-showcase">
+        <div class="eat-animation-stage">
+          <svg class="eat-scene-svg" viewBox="0 0 240 100">
+            <g class="eaten-jelly">
+              <g stroke="#90f7ff" stroke-width="4" stroke-linecap="round" fill="none">
+                <path d="M 155 56 Q 150 68 155 78" />
+                <path d="M 165 58 Q 168 70 164 80" />
+                <path d="M 175 56 Q 180 68 175 78" />
+              </g>
+              <path d="M 145 52 C 145 28, 185 28, 185 52 C 185 58, 178 59, 173 55 C 168 59, 162 59, 157 55 C 152 59, 145 58, 145 52 Z"
+                    fill="#00b4d8" stroke="#ffffff" stroke-width="2" />
+              <text x="155" y="47" fill="#061424" font-size="11" font-weight="900">x</text>
+              <text x="170" y="47" fill="#061424" font-size="11" font-weight="900">x</text>
+            </g>
+
+            <g class="lunging-shark">
+              <path d="M 28 50 C 52 16, 112 16, 152 42 L 122 52 L 150 64 C 112 82, 52 80, 28 50 Z"
+                    fill="#3a6ea5" stroke="#90e0ef" stroke-width="2.5" />
+              <path d="M 74 24 L 62 4 L 94 23 Z" fill="#2c5682" stroke="#90e0ef" stroke-width="2" />
+              <path d="M 30 50 L 8 28 L 16 50 L 8 72 Z" fill="#2c5682" stroke="#90e0ef" stroke-width="2" />
+              <path d="M 118 52 L 150 43 L 148 63 Z" fill="#990033" />
+              <path d="M 124 49 L 129 54 L 134 47 L 139 53 L 144 45 L 149 51" fill="none" stroke="#ffffff" stroke-width="2" />
+              <path d="M 124 55 L 129 51 L 134 57 L 139 52 L 144 59 L 148 54" fill="none" stroke="#ffffff" stroke-width="2" />
+              <circle cx="114" cy="36" r="4.5" fill="#ffffff" />
+              <circle cx="115.5" cy="36" r="2.5" fill="#061424" />
+            </g>
+
+            <circle class="chomp-bubble cb1" cx="152" cy="24" r="4" fill="#90f7ff" />
+            <circle class="chomp-bubble cb2" cx="176" cy="20" r="3" fill="#ffffff" />
+            <circle class="chomp-bubble cb3" cx="164" cy="84" r="3.5" fill="#90f7ff" />
+          </svg>
+        </div>
+
+        <div class="lose-sub">You ran out of shifts and the shark caught up! Use your pearls for extra shifts or try again:</div>
+      </div>
+
+      <div class="lose-actions">
+        <button class="btn buy-moves-btn" id="buy-moves-btn" onclick="buyExtraMoves()">
+          <span class="buy-label">+2 Shifts</span>
+          <span class="buy-cost">50 🫧</span>
+        </button>
+        <div class="pearl-balance-note" id="lose-pearl-note">Your Balance: 0 🫧</div>
+
+        <button class="btn continue-blue-btn" onclick="retryFromLose()">↻ Try Again</button>
+        <button class="btn map-secondary-btn" onclick="returnToMapFromLose()">Map</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js?v=9"></script>
+</body>
+</html>
